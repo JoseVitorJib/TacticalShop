@@ -1,0 +1,107 @@
+/* TACTICAL SHOP — Navegação por painéis e menu fullscreen */
+
+.page-views {
+  padding-top: var(--header-height);
+}
+
+.page-view[data-view="home"] .hero {
+  padding-top: 0;
+  min-height: calc(100vh - var(--header-height));
+  min-height: calc(100dvh - var(--header-height));
+}
+
+.page-view:not([data-view="home"]) > section:first-child {
+  padding-top: clamp(1.5rem, 4vw, 2.5rem);
+}
+
+.site-nav-panel {
+  position: fixed;
+  inset: 0;
+  z-index: calc(var(--z-header) + 5);
+  background: rgba(5, 5, 5, 0.97);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: calc(var(--header-height) + 1rem) 1.25rem 2rem;
+  overflow-y: auto;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity var(--transition-smooth), visibility var(--transition-smooth);
+}
+
+.site-nav-panel.open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.site-nav-panel .nav-link {
+  display: block;
+  text-align: center;
+  padding: 1rem 0.75rem;
+  font-size: clamp(1.05rem, 4.5vw, 1.35rem);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.site-nav-panel .nav-link::after {
+  display: none;
+}
+
+.site-nav-panel .nav-link.active {
+  color: var(--neon-green);
+}
+
+.site-nav-label {
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  letter-spacing: 0.35em;
+  color: var(--text-muted);
+  margin-bottom: 1.5rem;
+  text-transform: uppercase;
+}
+
+.site-nav-close-hint {
+  text-align: center;
+  margin-top: 1.5rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+body.nav-open {
+  overflow: hidden;
+}
+
+/* Hero mais compacto no painel inicial */
+.page-view[data-view="home"] .search-section {
+  padding-top: clamp(2rem, 5vw, 3rem);
+}
+
+.page-view:not([data-view="home"]) .section-padding {
+  padding-block: clamp(2.5rem, 6vw, 4rem);
+}
+
+.page-view {
+  display: none;
+}
+
+.page-view.active {
+  display: block;
+  animation: view-fade-in 0.35s ease-out;
+}
+
+@keyframes view-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

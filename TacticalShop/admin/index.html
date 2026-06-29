@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin — TACTICAL SHOP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@700;800&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+
+  <aside class="admin-sidebar">
+    <div class="admin-logo">
+      <img src="../components/logo.svg" alt="" width="36" height="36">
+      <span>TACTICAL <em>ADMIN</em></span>
+    </div>
+    <nav class="admin-nav">
+      <p class="nav-group-label">Principal</p>
+      <a href="#" class="active" data-panel="dashboard"><i class="fa-solid fa-gauge-high"></i> <span>Dashboard</span></a>
+      <a href="#" data-panel="reports"><i class="fa-solid fa-chart-line"></i> <span>Relatórios</span></a>
+      <a href="#" data-panel="debug"><i class="fa-solid fa-bug"></i> <span>Debug / Testes</span></a>
+
+      <p class="nav-group-label">Catálogo</p>
+      <a href="#" data-panel="products"><i class="fa-solid fa-box"></i> <span>Produtos</span></a>
+      <a href="#" data-panel="add-product"><i class="fa-solid fa-plus"></i> <span>Cadastrar Produto</span></a>
+      <a href="#" data-panel="categories"><i class="fa-solid fa-tags"></i> <span>Categorias</span></a>
+      <a href="#" data-panel="marketplaces"><i class="fa-solid fa-store"></i> <span>Marketplaces</span></a>
+
+      <p class="nav-group-label">Conteúdo</p>
+      <a href="#" data-panel="hero"><i class="fa-solid fa-image"></i> <span>Hero / Banner</span></a>
+      <a href="#" data-panel="sections"><i class="fa-solid fa-heading"></i> <span>Seções</span></a>
+      <a href="#" data-panel="contact"><i class="fa-solid fa-address-book"></i> <span>Contato & Redes</span></a>
+      <a href="#" data-panel="seo"><i class="fa-solid fa-magnifying-glass-chart"></i> <span>SEO</span></a>
+
+      <p class="nav-group-label">Usuários</p>
+      <a href="#" data-panel="users"><i class="fa-solid fa-users"></i> <span>Cadastros</span></a>
+      <a href="#" data-panel="newsletter"><i class="fa-solid fa-envelope"></i> <span>Newsletter</span></a>
+
+      <p class="nav-group-label">Sistema</p>
+      <a href="#" data-panel="settings"><i class="fa-solid fa-gear"></i> <span>Configurações</span></a>
+      <a href="../" style="margin-top:1rem"><i class="fa-solid fa-arrow-left"></i> <span>Voltar ao Site</span></a>
+    </nav>
+  </aside>
+
+  <main class="admin-main">
+    <div class="admin-header">
+      <div>
+        <a href="../" class="back-link"><i class="fa-solid fa-arrow-left"></i> Landing Page</a>
+        <h1>Painel Administrativo</h1>
+      </div>
+      <div class="admin-header-actions">
+        <button id="btn-run-debug" class="btn-admin-action"><i class="fa-solid fa-bug"></i> Executar Debug</button>
+        <span class="admin-badge"><i class="fa-solid fa-circle"></i> Gerenciamento Completo</span>
+      </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div id="panel-dashboard" class="admin-panel active">
+      <div class="stats-grid">
+        <div class="stat-card"><div class="stat-value" id="stat-products">0</div><div class="stat-label">Produtos</div></div>
+        <div class="stat-card"><div class="stat-value" id="stat-categories">0</div><div class="stat-label">Categorias</div></div>
+        <div class="stat-card"><div class="stat-value" id="stat-marketplaces">0</div><div class="stat-label">Marketplaces</div></div>
+        <div class="stat-card"><div class="stat-value" id="stat-users">0</div><div class="stat-label">Usuários</div></div>
+        <div class="stat-card"><div class="stat-value" id="stat-favorites">0</div><div class="stat-label">Favoritos</div></div>
+        <div class="stat-card"><div class="stat-value" id="stat-newsletter">0</div><div class="stat-label">Newsletter</div></div>
+      </div>
+      <div class="admin-subpanel">
+        <h2>Atividade Mensal</h2>
+        <div class="chart-placeholder" id="sales-chart"></div>
+      </div>
+      <div class="quick-actions">
+        <button id="btn-new-product" class="btn-save"><i class="fa-solid fa-plus"></i> Novo Produto</button>
+        <a href="../?debug=1" target="_blank" class="btn-admin-action"><i class="fa-solid fa-external-link-alt"></i> Testar Site</a>
+      </div>
+    </div>
+
+    <!-- Products -->
+    <div id="panel-products" class="admin-panel">
+      <h2>Gerenciar Produtos</h2>
+      <table class="admin-table">
+        <thead><tr><th>ID</th><th>Nome</th><th>Categoria</th><th>Marketplace</th><th>Preço</th><th>Badge</th><th>Ações</th></tr></thead>
+        <tbody id="products-table-body"></tbody>
+      </table>
+    </div>
+
+    <!-- Add Product -->
+    <div id="panel-add-product" class="admin-panel">
+      <h2>Cadastrar / Editar Produto</h2>
+
+      <!-- Importador por link de afiliado -->
+      <div class="import-box">
+        <h3><i class="fa-solid fa-link"></i> Link de Afiliado</h3>
+        <p class="import-hint">Cole o link do produto no marketplace. O sistema busca nome, imagem, preço, marca e descrição automaticamente.</p>
+        <div class="import-row">
+          <input type="url" id="affiliate-link" class="import-input" placeholder="https://www.mercadolivre.com.br/... ou link encurtado de afiliado">
+          <button type="button" id="btn-import-link" class="btn-save">
+            <i class="fa-solid fa-wand-magic-sparkles"></i> Importar Dados do Link
+          </button>
+        </div>
+        <div id="import-status" class="import-status"></div>
+        <div id="import-preview" class="import-preview"></div>
+      </div>
+
+      <form id="product-form" class="admin-form">
+        <input type="hidden" id="admin-edit-id">
+        <div class="form-row">
+          <div><label>Nome *</label><input type="text" id="admin-name" required></div>
+          <div><label>Marca *</label><input type="text" id="admin-brand" required></div>
+        </div>
+        <div class="form-row">
+          <div><label>Categoria *</label><select id="admin-category" required></select></div>
+          <div><label>Marketplace *</label><select id="admin-marketplace" required></select></div>
+        </div>
+        <div class="form-row">
+          <div><label>Preço (R$) *</label><input type="number" id="admin-price" step="0.01" required></div>
+          <div><label>Preço Anterior (R$)</label><input type="number" id="admin-old-price" step="0.01"></div>
+        </div>
+        <div class="form-row">
+          <div style="grid-column:1/-1"><label>Link de Afiliado / Marketplace *</label><input type="url" id="admin-link" required placeholder="Preenchido automaticamente ao importar"></div>
+        </div>
+        <div class="form-row">
+          <div><label>Imagem (URL)</label><input type="text" id="admin-image" placeholder="Importada automaticamente do link"></div>
+          <div><label>Cupom</label><input type="text" id="admin-coupon"></div>
+        </div>
+        <div class="form-row">
+          <div><label>Frete</label><input type="text" id="admin-shipping" value="Frete Grátis"></div>
+          <div><label>Badge</label>
+            <select id="admin-badge"><option value="new">Novo</option><option value="hot">Hot</option><option value="sale">Promoção</option><option value="top">Top Vendas</option></select>
+          </div>
+          <div><label>Seção</label>
+            <select id="admin-section"><option value="lancamentos">Lançamentos</option><option value="promocoes">Promoções</option><option value="mais-vendidos">Mais Vendidos</option></select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div><label>Avaliação</label><input type="number" id="admin-rating" step="0.1" min="0" max="5" value="4.5"></div>
+          <div><label>Nº Avaliações</label><input type="number" id="admin-reviews" value="0"></div>
+        </div>
+        <div class="form-row">
+          <div><label>Popularidade</label><input type="number" id="admin-popularity" value="50" min="0" max="100"></div>
+          <div class="form-checks">
+            <label><input type="checkbox" id="admin-available" checked> Disponível</label>
+            <label><input type="checkbox" id="admin-featured"> Destaque</label>
+          </div>
+        </div>
+        <div class="form-row"><div style="grid-column:1/-1"><label>Descrição</label><textarea id="admin-description" rows="3"></textarea></div></div>
+        <button type="submit" class="btn-save"><i class="fa-solid fa-save"></i> Salvar Produto</button>
+      </form>
+    </div>
+
+    <!-- Categories -->
+    <div id="panel-categories" class="admin-panel">
+      <h2>Categorias</h2>
+      <table class="admin-table"><thead><tr><th>ID</th><th>Nome</th><th>Produtos</th><th>Ações</th></tr></thead>
+        <tbody id="categories-table-body"></tbody></table>
+      <h3 class="mt-4">Cadastrar / Editar Categoria</h3>
+      <form id="category-form" class="admin-form">
+        <input type="hidden" id="cat-edit-id">
+        <div class="form-row">
+          <div><label>Nome *</label><input type="text" id="cat-name" required></div>
+          <div><label>Ícone Font Awesome</label><input type="text" id="cat-icon" placeholder="fa-solid fa-vest"></div>
+        </div>
+        <div class="form-row"><div><label>Imagem (URL)</label><input type="text" id="cat-image" placeholder="images/categories/..."></div></div>
+        <button type="submit" class="btn-save">Salvar Categoria</button>
+      </form>
+    </div>
+
+    <!-- Marketplaces -->
+    <div id="panel-marketplaces" class="admin-panel">
+      <h2>Marketplaces</h2>
+      <table class="admin-table"><thead><tr><th>ID</th><th>Nome</th><th>URL</th><th>Ações</th></tr></thead>
+        <tbody id="marketplaces-table-body"></tbody></table>
+      <h3 class="mt-4">Cadastrar / Editar Marketplace</h3>
+      <form id="marketplace-form" class="admin-form">
+        <input type="hidden" id="mp-edit-id">
+        <div class="form-row">
+          <div><label>Nome *</label><input type="text" id="mp-name" required></div>
+          <div><label>URL Base</label><input type="url" id="mp-url"></div>
+        </div>
+        <div class="form-row">
+          <div><label>Ícone</label><input type="text" id="mp-icon" placeholder="fa-brands fa-amazon"></div>
+          <div><label>Cor</label><input type="color" id="mp-color" value="#39FF14"></div>
+        </div>
+        <button type="submit" class="btn-save">Salvar Marketplace</button>
+      </form>
+    </div>
+
+    <!-- Hero -->
+    <div id="panel-hero" class="admin-panel">
+      <h2>Hero / Banner Principal</h2>
+      <form id="hero-form" class="admin-form">
+        <div class="form-row"><div><label>Badge</label><input type="text" id="hero-badge"></div>
+          <div><label>Clientes (estatística)</label><input type="number" id="hero-clients"></div></div>
+        <div class="form-row">
+          <div><label>Título (antes do destaque)</label><input type="text" id="hero-title-before"></div>
+          <div><label>Palavra em destaque</label><input type="text" id="hero-title-highlight"></div>
+        </div>
+        <div class="form-row"><div><label>Título (após destaque)</label><input type="text" id="hero-title-after"></div></div>
+        <div class="form-row"><div style="grid-column:1/-1"><label>Subtítulo</label><textarea id="hero-subtitle" rows="3"></textarea></div></div>
+        <button type="submit" class="btn-save">Salvar Hero</button>
+      </form>
+    </div>
+
+    <!-- Sections -->
+    <div id="panel-sections" class="admin-panel">
+      <h2>Títulos das Seções</h2>
+      <form id="sections-form" class="admin-form">
+        <div class="form-row"><div><label>Categorias — Título</label><input type="text" id="sec-categories-title"></div>
+          <div><label>Categorias — Subtítulo</label><input type="text" id="sec-categories-sub"></div></div>
+        <div class="form-row"><div><label>Produtos — Título</label><input type="text" id="sec-products-title"></div>
+          <div><label>Produtos — Subtítulo</label><input type="text" id="sec-products-sub"></div></div>
+        <div class="form-row"><div><label>Parceiros — Título</label><input type="text" id="sec-partners-title"></div>
+          <div><label>Parceiros — Subtítulo</label><input type="text" id="sec-partners-sub"></div></div>
+        <div class="form-row"><div><label>CTA — Título</label><input type="text" id="sec-cta-title"></div>
+          <div><label>CTA — Subtítulo</label><input type="text" id="sec-cta-sub"></div></div>
+        <button type="submit" class="btn-save">Salvar Seções</button>
+      </form>
+    </div>
+
+    <!-- Contact -->
+    <div id="panel-contact" class="admin-panel">
+      <h2>Contato & Redes Sociais</h2>
+      <form id="contact-form" class="admin-form">
+        <div class="form-row"><div><label>E-mail</label><input type="email" id="contact-email"></div>
+          <div><label>WhatsApp (texto)</label><input type="text" id="contact-whatsapp"></div></div>
+        <div class="form-row"><div><label>Link WhatsApp</label><input type="url" id="contact-wa-link"></div>
+          <div><label>Horário</label><input type="text" id="contact-hours"></div></div>
+        <h3>Redes Sociais</h3>
+        <div class="form-row">
+          <div><label>Instagram</label><input type="url" id="social-instagram"></div>
+          <div><label>Facebook</label><input type="url" id="social-facebook"></div>
+        </div>
+        <div class="form-row">
+          <div><label>YouTube</label><input type="url" id="social-youtube"></div>
+          <div><label>TikTok</label><input type="url" id="social-tiktok"></div>
+        </div>
+        <button type="submit" class="btn-save">Salvar Contato</button>
+      </form>
+    </div>
+
+    <!-- SEO -->
+    <div id="panel-seo" class="admin-panel">
+      <h2>SEO & Meta Tags</h2>
+      <form id="seo-form" class="admin-form">
+        <div class="form-row"><div style="grid-column:1/-1"><label>Título da Página</label><input type="text" id="seo-title"></div></div>
+        <div class="form-row"><div style="grid-column:1/-1"><label>Meta Description</label><textarea id="seo-description" rows="3"></textarea></div></div>
+        <div class="form-row"><div style="grid-column:1/-1"><label>Keywords</label><input type="text" id="seo-keywords"></div></div>
+        <button type="submit" class="btn-save">Salvar SEO</button>
+      </form>
+    </div>
+
+    <!-- Users -->
+    <div id="panel-users" class="admin-panel">
+      <h2>Usuários Cadastrados</h2>
+      <table class="admin-table"><thead><tr><th>#</th><th>Nome</th><th>E-mail</th><th>Data</th><th>Ações</th></tr></thead>
+        <tbody id="users-table-body"></tbody></table>
+    </div>
+
+    <!-- Newsletter -->
+    <div id="panel-newsletter" class="admin-panel">
+      <h2>Inscrições Newsletter</h2>
+      <table class="admin-table"><thead><tr><th>#</th><th>E-mail</th><th>Ações</th></tr></thead>
+        <tbody id="newsletter-table-body"></tbody></table>
+    </div>
+
+    <!-- Reports -->
+    <div id="panel-reports" class="admin-panel">
+      <h2>Relatórios</h2>
+      <div class="stats-grid">
+        <div class="stat-card"><div class="stat-value" id="report-products">0</div><div class="stat-label">Total Produtos</div></div>
+        <div class="stat-card"><div class="stat-value" id="report-categories">0</div><div class="stat-label">Categorias</div></div>
+        <div class="stat-card"><div class="stat-value" id="report-rating">0</div><div class="stat-label">Avaliação Média</div></div>
+        <div class="stat-card"><div class="stat-value" id="report-ticket">R$ 0</div><div class="stat-label">Ticket Médio</div></div>
+      </div>
+    </div>
+
+    <!-- Settings -->
+    <div id="panel-settings" class="admin-panel">
+      <h2>Configurações do Sistema</h2>
+      <div class="settings-actions">
+        <button id="btn-export" class="btn-save"><i class="fa-solid fa-download"></i> Exportar Backup (JSON)</button>
+        <button id="btn-reset-store" class="btn-admin-action danger"><i class="fa-solid fa-rotate-left"></i> Restaurar Dados Padrão</button>
+      </div>
+      <p class="settings-note"><i class="fa-solid fa-info-circle"></i> Alterações no catálogo são salvas no navegador (localStorage). Recarregue a landing page após editar.</p>
+    </div>
+
+    <!-- Debug -->
+    <div id="panel-debug" class="admin-panel">
+      <h2>Debug & Testes de Funcionalidade</h2>
+      <p style="color:var(--text-muted);margin-bottom:1rem">Valida store, DOM, busca, filtros, cadastro e bibliotecas.</p>
+      <button onclick="location.reload()" class="btn-save" style="margin-bottom:1.5rem"><i class="fa-solid fa-rotate"></i> Reexecutar Testes</button>
+      <div id="debug-results"></div>
+    </div>
+  </main>
+
+  <script type="module" src="../js/admin.js"></script>
+</body>
+</html>

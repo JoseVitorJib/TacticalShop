@@ -1,0 +1,56 @@
+/* TACTICAL SHOP — Design Tokens */
+:root {
+  /* Backgrounds */
+  --bg-deep: #050505;
+  --bg-primary: #0A0A0A;
+  --bg-secondary: #111111;
+  --bg-elevated: #161616;
+  --bg-glass: rgba(22, 22, 22, 0.72);
+
+  /* Accent */
+  --military-green: #2D5A27;
+  --military-green-light: #3D7A35;
+  --neon-green: #39FF14;
+  --neon-green-dim: rgba(57, 255, 20, 0.35);
+  --tactical-orange: #FF6B2C;
+  --matte-gold: #C9A227;
+  --graphite: #2A2A2E;
+  --ice-white: #F0F4F8;
+  --text-muted: #8A8F98;
+
+  /* Gradients */
+  --gradient-black-graphite: linear-gradient(135deg, #050505 0%, #2A2A2E 100%);
+  --gradient-graphite-green: linear-gradient(135deg, #2A2A2E 0%, #2D5A27 100%);
+  --gradient-black-neon: linear-gradient(135deg, #050505 0%, rgba(57, 255, 20, 0.15) 100%);
+  --gradient-dark: linear-gradient(180deg, #161616 0%, #050505 100%);
+
+  /* Typography */
+  --font-display: 'Orbitron', sans-serif;
+  --font-heading: 'Rajdhani', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-accent: 'Exo 2', sans-serif;
+  --font-condensed: 'Oswald', sans-serif;
+  --font-impact: 'Bebas Neue', sans-serif;
+
+  /* Spacing */
+  --header-height: 80px;
+  --section-padding: clamp(4rem, 8vw, 8rem);
+  --container-max: 1400px;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+
+  /* Effects */
+  --glow-neon: 0 0 20px rgba(57, 255, 20, 0.4), 0 0 40px rgba(57, 255, 20, 0.15);
+  --glow-orange: 0 0 20px rgba(255, 107, 44, 0.4);
+  --shadow-depth: 0 25px 50px -12px rgba(0, 0, 0, 0.8);
+  --border-subtle: 1px solid rgba(255, 255, 255, 0.06);
+  --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-smooth: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Z-index */
+  --z-header: 1000;
+  --z-overlay: 900;
+  --z-modal: 1100;
+  --z-cursor: 9999;
+}

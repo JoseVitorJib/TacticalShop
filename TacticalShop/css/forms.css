@@ -1,0 +1,268 @@
+/* TACTICAL SHOP — Forms & Registration */
+.form-section {
+  position: relative;
+}
+
+.form-wrapper {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+.form-info {
+  position: sticky;
+  top: calc(var(--header-height) + 2rem);
+}
+
+.form-info h3 {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.form-benefits {
+  margin-top: 2rem;
+}
+
+.form-benefit {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.form-benefit i {
+  color: var(--neon-green);
+  font-size: 1.25rem;
+  margin-top: 0.15rem;
+}
+
+.form-card {
+  padding: 2.5rem;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.form-group.full-width {
+  grid-column: 1 / -1;
+}
+
+.form-group.half-width {
+  grid-column: span 1;
+}
+
+.form-label {
+  font-family: var(--font-condensed);
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.form-label .required {
+  color: var(--tactical-orange);
+}
+
+.form-control-tactical {
+  padding: 0.85rem 1rem;
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-sm);
+  color: var(--ice-white);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  transition: all var(--transition-fast);
+}
+
+.form-control-tactical:focus {
+  border-color: var(--neon-green);
+  box-shadow: 0 0 0 3px rgba(57, 255, 20, 0.1);
+  outline: none;
+}
+
+.form-control-tactical.is-invalid {
+  border-color: #ff4444;
+}
+
+.form-control-tactical.is-valid {
+  border-color: var(--neon-green);
+}
+
+.form-feedback {
+  font-size: 0.75rem;
+  min-height: 1rem;
+}
+
+.form-feedback.error {
+  color: #ff6b6b;
+}
+
+.form-feedback.success {
+  color: var(--neon-green);
+}
+
+.form-check-tactical {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.form-check-tactical input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin-top: 0.15rem;
+  accent-color: var(--neon-green);
+  cursor: pointer;
+}
+
+.form-check-tactical label {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.form-check-tactical label a {
+  color: var(--neon-green);
+  text-decoration: underline;
+}
+
+.captcha-box {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px dashed rgba(255, 255, 255, 0.15);
+  border-radius: var(--radius-sm);
+}
+
+.captcha-display {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  letter-spacing: 0.3em;
+  color: var(--neon-green);
+  padding: 0.5rem 1.5rem;
+  background: var(--bg-elevated);
+  border-radius: var(--radius-sm);
+  user-select: none;
+  text-decoration: line-through;
+  font-style: italic;
+}
+
+.form-submit-area {
+  margin-top: 1.5rem;
+}
+
+.form-success-message {
+  display: none;
+  text-align: center;
+  padding: 3rem;
+}
+
+.form-success-message.show {
+  display: block;
+}
+
+.form-success-message i {
+  font-size: 4rem;
+  color: var(--neon-green);
+  margin-bottom: 1rem;
+}
+
+/* Partners / Marketplaces */
+.marketplaces-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 1rem;
+}
+
+.marketplace-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 1.5rem 1rem;
+  background: var(--bg-secondary);
+  border: var(--border-subtle);
+  border-radius: var(--radius-md);
+  transition: all var(--transition-smooth);
+  cursor: pointer;
+}
+
+.marketplace-card:hover {
+  border-color: rgba(57, 255, 20, 0.3);
+  transform: translateY(-4px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+.marketplace-icon {
+  font-size: 2rem;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.marketplace-name {
+  font-family: var(--font-condensed);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* Features strip */
+.features-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+  padding: 3rem 0;
+  border-block: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.feature-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.feature-icon {
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(57, 255, 20, 0.08);
+  border: 1px solid rgba(57, 255, 20, 0.15);
+  border-radius: var(--radius-sm);
+  color: var(--neon-green);
+  font-size: 1.25rem;
+  flex-shrink: 0;
+}
+
+.feature-text h4 {
+  font-family: var(--font-condensed);
+  font-size: 0.95rem;
+  margin-bottom: 0.15rem;
+}
+
+.feature-text p {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}

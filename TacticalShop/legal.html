@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="index, follow">
+  <title>Documentos Legais — TACTICAL SHOP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Orbitron:wght@700&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/main.css?v=4">
+  <link rel="stylesheet" href="css/legal.css">
+</head>
+<body>
+  <main class="legal-page">
+    <div class="container-tactical">
+      <header class="legal-header">
+        <a href="index.html" class="logo legal-back">
+          <img src="components/logo.svg" alt="" class="logo-icon" width="36" height="36">
+          <span class="logo-text">TACTICAL <span>SHOP</span></span>
+        </a>
+        <a href="index.html" class="legal-back"><i class="fa-solid fa-arrow-left"></i> Voltar ao site</a>
+      </header>
+
+      <nav class="legal-nav" aria-label="Documentos legais">
+        <a href="legal.html?doc=privacidade" data-doc="privacidade">Privacidade</a>
+        <a href="legal.html?doc=termos" data-doc="termos">Termos</a>
+        <a href="legal.html?doc=lgpd" data-doc="lgpd">LGPD</a>
+        <a href="legal.html?doc=cookies" data-doc="cookies">Cookies</a>
+      </nav>
+
+      <article class="legal-card glass-card">
+        <h1 id="legal-title">Política de Privacidade</h1>
+        <p class="legal-updated" id="legal-updated">Última atualização: —</p>
+        <div id="legal-body"></div>
+      </article>
+    </div>
+  </main>
+  <script type="module">
+    import { renderLegalPage } from './js/legal-content.js';
+    renderLegalPage();
+  </script>
+</body>
+</html>

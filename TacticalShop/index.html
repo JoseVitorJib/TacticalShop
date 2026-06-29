@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+  <!-- SEO -->
+  <title>TACTICAL SHOP — Equipamentos Táticos Premium | Catálogo Oficial</title>
+  <meta name="description" content="Catálogo premium de equipamentos táticos para policiais, militares, CACs, segurança privada e entusiastas. Coletes, lanternas, mochilas, coldres e muito mais nos melhores marketplaces.">
+  <meta name="keywords" content="equipamentos táticos, colete tático, lanterna tática, mochila tática, coldre, 5.11 tactical, condor outdoor">
+  <meta name="author" content="TACTICAL SHOP">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="http://localhost:8081/TacticalShop/">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="TACTICAL SHOP — Equipamentos Táticos Premium">
+  <meta property="og:description" content="Catálogo inteligente que organiza os melhores equipamentos táticos e direciona você aos marketplaces parceiros.">
+  <meta property="og:url" content="http://localhost:8081/TacticalShop/">
+  <meta property="og:image" content="http://localhost:8081/TacticalShop/images/hero-bg.svg">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="TACTICAL SHOP">
+
+  <!-- Twitter Cards -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="TACTICAL SHOP — Equipamentos Táticos Premium">
+  <meta name="twitter:description" content="Equipamentos táticos para quem leva segurança a sério.">
+  <meta name="twitter:image" content="http://localhost:8081/TacticalShop/images/hero-bg.svg">
+
+  <!-- Preload -->
+  <link rel="preload" href="css/main.css?v=4" as="style">
+  <link rel="preload" href="components/logo.svg" as="image">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Exo+2:wght@300;400;600;700&family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@400;600;700&family=Orbitron:wght@400;700;800;900&family=Oswald:wght@400;500;600;700&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+  <!-- Animate.css -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+
+  <!-- AOS -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/main.css?v=4">
+
+  <!-- JSON-LD Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "TACTICAL SHOP",
+    "url": "http://localhost:8081/TacticalShop/",
+    "description": "Catálogo premium de equipamentos táticos",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": "http://localhost:8081/TacticalShop/?q={search_term_string}",
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "TACTICAL SHOP",
+    "url": "http://localhost:8081/TacticalShop/",
+    "logo": "http://localhost:8081/TacticalShop/components/logo.svg",
+    "sameAs": [
+      "https://instagram.com/tacticalshop",
+      "https://facebook.com/tacticalshop",
+      "https://youtube.com/tacticalshop"
+    ]
+  }
+  </script>
+</head>
+<body>
+
+  <a href="#main-content" class="skip-link">Pular para o conteúdo</a>
+
+  <!-- Background Layers -->
+  <div class="bg-layers" aria-hidden="true">
+    <div class="bg-noise"></div>
+    <div class="bg-grid"></div>
+    <div class="bg-radar"></div>
+  </div>
+  <canvas id="three-canvas" aria-hidden="true"></canvas>
+  <div id="particles-js" aria-hidden="true"></div>
+
+  <!-- HEADER -->
+  <header id="site-header" class="site-header transparent" role="banner">
+    <div class="container-tactical header-inner">
+      <a href="#home" class="logo" data-view="home" aria-label="TACTICAL SHOP - Página inicial">
+        <img src="components/logo.svg" alt="" class="logo-icon" width="42" height="42">
+        <span class="logo-text">TACTICAL <span>SHOP</span></span>
+      </a>
+
+      <div class="header-actions">
+        <button id="search-toggle" class="header-search-toggle" aria-label="Abrir pesquisa">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+        <button id="account-toggle" class="header-icon-btn" aria-label="Minha conta" data-view="cadastro">
+          <i class="fa-solid fa-user"></i>
+        </button>
+        <button id="favorites-toggle" class="header-icon-btn" aria-label="Ver favoritos">
+          <i class="fa-solid fa-heart"></i>
+          <span class="icon-badge" id="favorites-count">0</span>
+        </button>
+        <button id="cart-toggle" class="header-icon-btn cart-btn" aria-label="Informações sobre compras">
+          <i class="fa-solid fa-cart-shopping"></i>
+        </button>
+        <button id="menu-toggle" class="menu-toggle" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="site-nav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Menu fullscreen (exibido somente ao clicar) -->
+  <nav id="site-nav" class="site-nav-panel" role="navigation" aria-label="Menu principal" aria-hidden="true">
+    <p class="site-nav-label">Navegação</p>
+    <a href="#home" class="nav-link active" data-view="home">Home</a>
+    <a href="#categorias" class="nav-link" data-view="categorias">Categorias</a>
+    <a href="#produtos" class="nav-link" data-view="produtos" data-section="lancamentos">Lançamentos</a>
+    <a href="#produtos" class="nav-link" data-view="produtos" data-section="promocoes">Promoções</a>
+    <a href="#produtos" class="nav-link" data-view="produtos" data-section="mais-vendidos">Mais Vendidos</a>
+    <a href="#parceiros" class="nav-link" data-view="parceiros">Parceiros</a>
+    <a href="#contato" class="nav-link" data-view="contato">Contato</a>
+    <a href="#cadastro" class="nav-link" data-view="cadastro">Cadastro</a>
+    <p class="site-nav-close-hint"><i class="fa-solid fa-xmark"></i> Toque fora ou no ícone para fechar</p>
+  </nav>
+
+  <!-- Search Overlay -->
+  <div id="search-overlay" class="search-overlay" role="dialog" aria-label="Pesquisa" aria-hidden="true">
+    <button id="search-close" class="search-close" aria-label="Fechar pesquisa">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+    <div class="search-overlay-inner">
+      <div class="search-input-wrapper">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="search" id="overlay-search-input" class="search-input" placeholder="Buscar equipamentos táticos..." aria-label="Pesquisar produtos">
+      </div>
+    </div>
+  </div>
+
+  <!-- Painel informativo de compras -->
+  <div id="cart-overlay" class="search-overlay cart-overlay" role="dialog" aria-label="Como comprar" aria-hidden="true">
+    <button id="cart-close" class="search-close" aria-label="Fechar">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+    <div class="search-overlay-inner cart-overlay-inner">
+      <h2 class="cart-overlay-title"><i class="fa-solid fa-cart-shopping"></i> Como funciona a compra</h2>
+      <p>A TACTICAL SHOP é um <strong>catálogo premium</strong>. Não processamos pagamentos aqui — você é direcionado ao marketplace parceiro (Amazon, Mercado Livre, Shopee, etc.) para finalizar a compra com segurança.</p>
+      <ul class="cart-overlay-list">
+        <li><i class="fa-solid fa-heart"></i> Salve produtos nos <strong>favoritos</strong> pelo ícone no card</li>
+        <li><i class="fa-solid fa-bag-shopping"></i> Clique em <strong>Comprar</strong> para abrir o link do marketplace</li>
+        <li><i class="fa-solid fa-store"></i> Veja todos os parceiros na seção <strong>Parceiros</strong></li>
+      </ul>
+      <button id="cart-go-products" class="btn-tactical btn-tactical-primary" data-view="produtos">
+        <i class="fa-solid fa-crosshairs"></i> Ver Produtos
+      </button>
+    </div>
+  </div>
+
+  <main id="main-content" class="page-views">
+
+    <!-- PAINEL: HOME -->
+    <div class="page-view active" data-view="home" aria-hidden="false">
+
+    <!-- HERO -->
+    <section id="home" class="hero" aria-label="Banner principal">
+      <div class="hero-bg" aria-hidden="true">
+        <div class="hero-bg-image"></div>
+        <div class="hero-smoke"></div>
+        <div class="hero-hud"></div>
+        <div class="scanner-line"></div>
+      </div>
+      <div class="container-tactical">
+        <div class="hero-content">
+          <div class="hero-badge">
+            <span class="pulse-dot"></span>
+            <span id="hero-badge-text">Catálogo Premium 2026</span>
+          </div>
+          <h1 class="hero-title" id="hero-title">
+            Equipamentos Táticos para Quem Leva <span class="highlight">Segurança</span> a Sério
+          </h1>
+          <p class="hero-subtitle" id="hero-subtitle">
+            O catálogo inteligente que conecta profissionais de segurança e entusiastas táticos aos melhores produtos nos marketplaces parceiros. Autoridade, qualidade e confiança.
+          </p>
+          <div class="hero-actions">
+            <button id="btn-explorar" class="btn-tactical btn-tactical-primary magnetic-btn">
+              <i class="fa-solid fa-crosshairs"></i> Explorar Produtos
+            </button>
+            <button id="btn-promocoes" class="btn-tactical btn-tactical-secondary magnetic-btn">
+              <i class="fa-solid fa-tags"></i> Ver Promoções
+            </button>
+          </div>
+          <div class="hero-stats" id="hero-stats">
+            <div class="hero-stat">
+              <div class="hero-stat-value" data-count="500" data-suffix="+">0</div>
+              <div class="hero-stat-label">Produtos</div>
+            </div>
+            <div class="hero-stat">
+              <div class="hero-stat-value" data-count="22">0</div>
+              <div class="hero-stat-label">Categorias</div>
+            </div>
+            <div class="hero-stat">
+              <div class="hero-stat-value" data-count="10">0</div>
+              <div class="hero-stat-label">Marketplaces</div>
+            </div>
+            <div class="hero-stat">
+              <div class="hero-stat-value" data-count="15000" data-suffix="+">0</div>
+              <div class="hero-stat-label">Clientes</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-scroll" aria-hidden="true">
+        <span>Scroll</span>
+        <i class="fa-solid fa-chevron-down"></i>
+      </div>
+    </section>
+
+    <!-- SEARCH -->
+    <section class="search-section section-padding" aria-label="Busca e filtros">
+      <div class="container-tactical">
+        <div class="search-box glass-card holographic">
+          <div class="scanner-line"></div>
+          <div class="search-input-group">
+            <div class="search-input-wrapper">
+              <i class="fa-solid fa-magnifying-glass"></i>
+              <input type="search" id="search-input" class="search-input" placeholder="Buscar por nome, marca ou categoria..." aria-label="Buscar produtos">
+            </div>
+            <button class="btn-tactical btn-tactical-primary" aria-label="Buscar">
+              <i class="fa-solid fa-search"></i> Buscar
+            </button>
+          </div>
+          <div class="search-filters" role="group" aria-label="Filtros de busca">
+            <select id="filter-category" class="filter-select" aria-label="Filtrar por categoria">
+              <option value="">Todas Categorias</option>
+            </select>
+            <select id="filter-marketplace" class="filter-select" aria-label="Filtrar por marketplace">
+              <option value="">Todos Marketplaces</option>
+            </select>
+            <select id="filter-price" class="filter-select" aria-label="Filtrar por preço">
+              <option value="">Qualquer Preço</option>
+              <option value="0-200">Até R$ 200</option>
+              <option value="200-500">R$ 200 - R$ 500</option>
+              <option value="500-1000">R$ 500 - R$ 1.000</option>
+              <option value="1000-99999">Acima de R$ 1.000</option>
+            </select>
+            <select id="filter-sort" class="filter-select" aria-label="Ordenar resultados">
+              <option value="popularity">Mais Populares</option>
+              <option value="rating">Melhor Avaliados</option>
+              <option value="price-asc">Menor Preço</option>
+              <option value="price-desc">Maior Preço</option>
+              <option value="name">Nome A-Z</option>
+            </select>
+          </div>
+          <p id="search-results-info" class="search-results-info" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="section-padding" style="padding-top:0" aria-label="Diferenciais">
+      <div class="container-tactical">
+        <div class="features-strip">
+          <div class="feature-item" data-aos="fade-up">
+            <div class="feature-icon"><i class="fa-solid fa-shield-halved"></i></div>
+            <div class="feature-text">
+              <h4>Produtos Verificados</h4>
+              <p>Curadoria especializada</p>
+            </div>
+          </div>
+          <div class="feature-item" data-aos="fade-up" data-aos-delay="100">
+            <div class="feature-icon"><i class="fa-solid fa-truck-fast"></i></div>
+            <div class="feature-text">
+              <h4>Melhores Ofertas</h4>
+              <p>Preços nos marketplaces</p>
+            </div>
+          </div>
+          <div class="feature-item" data-aos="fade-up" data-aos-delay="200">
+            <div class="feature-icon"><i class="fa-solid fa-lock"></i></div>
+            <div class="feature-text">
+              <h4>Compra Segura</h4>
+              <p>Direto no marketplace</p>
+            </div>
+          </div>
+          <div class="feature-item" data-aos="fade-up" data-aos-delay="300">
+            <div class="feature-icon"><i class="fa-solid fa-headset"></i></div>
+            <div class="feature-text">
+              <h4>Suporte Dedicado</h4>
+              <p>Atendimento especializado</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    </div><!-- /page-view home -->
+
+    <!-- PAINEL: CATEGORIAS -->
+    <div class="page-view" data-view="categorias" aria-hidden="true">
+
+    <!-- CATEGORIES -->
+    <section id="categorias" class="section-padding" aria-labelledby="categories-title">
+      <div class="container-tactical">
+        <h2 id="categories-title" class="section-title" data-aos="fade-up">Categorias</h2>
+        <p class="section-subtitle" id="categories-subtitle" data-aos="fade-up">Explore nosso arsenal completo de equipamentos táticos organizados por categoria.</p>
+        <div id="categories-grid" class="categories-grid" role="list"></div>
+      </div>
+    </section>
+
+    </div><!-- /page-view categorias -->
+
+    <!-- PAINEL: PRODUTOS -->
+    <div class="page-view" data-view="produtos" aria-hidden="true">
+
+    <!-- PRODUCTS -->
+    <section id="produtos" class="section-padding" style="background: var(--bg-primary);" aria-labelledby="products-title">
+      <div class="container-tactical">
+        <h2 id="products-title" class="section-title" data-aos="fade-up">Produtos em Destaque</h2>
+        <p class="section-subtitle" id="products-subtitle" data-aos="fade-up">Os melhores equipamentos táticos selecionados para profissionais e entusiastas.</p>
+
+        <div class="section-tabs" role="tablist" aria-label="Filtrar produtos">
+          <button class="section-tab active" data-section="todos" role="tab" aria-selected="true">Todos</button>
+          <button class="section-tab" data-section="lancamentos" role="tab">Lançamentos</button>
+          <button class="section-tab" data-section="promocoes" role="tab">Promoções</button>
+          <button class="section-tab" data-section="mais-vendidos" role="tab">Mais Vendidos</button>
+        </div>
+
+        <div id="products-grid" class="products-grid" role="list"></div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section-padding" style="padding-top:0">
+      <div class="container-tactical">
+        <div class="cta-banner" data-aos="zoom-in">
+          <h3 id="cta-title">Pronto para Equipar sua Missão?</h3>
+          <p id="cta-subtitle">Cadastre-se gratuitamente e receba alertas de promoções exclusivas nos melhores marketplaces.</p>
+          <a href="#cadastro" class="btn-tactical btn-tactical-primary magnetic-btn" data-view="cadastro">
+            <i class="fa-solid fa-user-plus"></i> Criar Conta Grátis
+          </a>
+        </div>
+      </div>
+    </section>
+
+    </div><!-- /page-view produtos -->
+
+    <!-- PAINEL: PARCEIROS -->
+    <div class="page-view" data-view="parceiros" aria-hidden="true">
+
+    <!-- MARKETPLACES -->
+    <section id="parceiros" class="section-padding" aria-labelledby="partners-title">
+      <div class="container-tactical">
+        <h2 id="partners-title" class="section-title" data-aos="fade-up">Marketplaces Parceiros</h2>
+        <p class="section-subtitle" id="partners-subtitle" data-aos="fade-up">Compre com segurança nos maiores marketplaces do Brasil e do mundo.</p>
+        <div id="marketplaces-grid" class="marketplaces-grid" role="list"></div>
+      </div>
+    </section>
+
+    </div><!-- /page-view parceiros -->
+
+    <!-- PAINEL: CADASTRO -->
+    <div class="page-view" data-view="cadastro" aria-hidden="true">
+
+    <!-- REGISTRATION -->
+    <section id="cadastro" class="section-padding form-section" style="background: var(--bg-primary);" aria-labelledby="register-title">
+      <div class="container-tactical">
+        <h2 id="register-title" class="section-title" data-aos="fade-up">Cadastro</h2>
+        <p class="section-subtitle" data-aos="fade-up">Junte-se à comunidade TACTICAL SHOP e tenha acesso a ofertas exclusivas.</p>
+
+        <div class="form-wrapper">
+          <div class="form-info" data-aos="fade-right">
+            <h3>Por que se cadastrar?</h3>
+            <p class="text-muted">Faça parte da maior comunidade tática do Brasil e tenha acesso a benefícios exclusivos.</p>
+            <div class="form-benefits">
+              <div class="form-benefit">
+                <i class="fa-solid fa-bell"></i>
+                <div><strong>Alertas de Promoção</strong><br><span class="text-muted">Seja o primeiro a saber das melhores ofertas</span></div>
+              </div>
+              <div class="form-benefit">
+                <i class="fa-solid fa-heart"></i>
+                <div><strong>Lista de Favoritos</strong><br><span class="text-muted">Salve seus equipamentos preferidos</span></div>
+              </div>
+              <div class="form-benefit">
+                <i class="fa-solid fa-star"></i>
+                <div><strong>Conteúdo Exclusivo</strong><br><span class="text-muted">Reviews e guias de equipamentos</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-card glass-card" data-aos="fade-left">
+            <form id="registration-form" novalidate>
+              <div class="form-grid">
+                <div class="form-group full-width">
+                  <label class="form-label" for="fullname">Nome Completo <span class="required">*</span></label>
+                  <input type="text" id="fullname" class="form-control-tactical" data-validate="required" autocomplete="name">
+                  <span class="form-feedback"></span>
+                </div>
+                <div class="form-group half-width">
+                  <label class="form-label" for="birthdate">Data de Nascimento</label>
+                  <input type="date" id="birthdate" class="form-control-tactical">
+                </div>
+                <div class="form-group half-width">
+                  <label class="form-label" for="gender">Sexo</label>
+                  <select id="gender" class="form-control-tactical">
+                    <option value="">Selecione</option>
+                    <option value="M">Masculino</option>
+                    <option value="F">Feminino</option>
+                    <option value="O">Outro</option>
+                  </select>
+                </div>
+                <div class="form-group half-width">
+                  <label class="form-label" for="phone">Telefone</label>
+                  <input type="tel" id="phone" class="form-control-tactical" placeholder="(00) 00000-0000">
+                </div>
+                <div class="form-group half-width">
+                  <label class="form-label" for="whatsapp">WhatsApp</label>
+                  <input type="tel" id="whatsapp" class="form-control-tactical" placeholder="(00) 00000-0000">
+                </div>
+                <div class="form-group half-width">
+                  <label class="form-label" for="email">E-mail <span class="required">*</span></label>
+                  <input type="email" id="email" class="form-control-tactical" data-validate="required|email" autocomplete="email">
+                  <span class="form-feedback"></span>
+                </div>
+                <div class="form-group half-width">
+                  <label class="form-label" for="cep">CEP</label>
+                  <input type="text" id="cep" class="form-control-tactical" placeholder="00000-000">
+                </div>
+                <div class="form-group half-width">
+                  <label class="form-label" for="city">Cidade</label>
+                  <input type="text" id="city" class="form-control-tactical">
+                </div>
+                <div class="form-group half-width">
+                  <label class="form-label" for="state">Estado</label>
+                  <select id="state" class="form-control-tactical">
+                    <option value="">UF</option>
+                    <option value="AC">AC</option><option value="AL">AL</option><option value="AP">AP</option>
+                    <option value="AM">AM</option><option value="BA">BA</option><option value="CE">CE</option>
+                    <option value="DF">DF</option><option value="ES">ES</option><option value="GO">GO</option>
+                    <option value="MA">MA</option><option value="MT">MT</option><option value="MS">MS</option>
+                    <option value="MG">MG</option><option value="PA">PA</option><option value="PB">PB</option>
+                    <option value="PR">PR</option><option value="PE">PE</option><option value="PI">PI</option>
+                    <option value="RJ">RJ</option><option value="RN">RN</option><option value="RS">RS</option>
+                    <option value="RO">RO</option><option value="RR">RR</option><option value="SC">SC</option>
+                    <option value="SP">SP</option><option value="SE">SE</option><option value="TO">TO</option>
+                  </select>
+                </div>
+                <div class="form-group full-width">
+                  <label class="form-label" for="address">Endereço</label>
+                  <input type="text" id="address" class="form-control-tactical" autocomplete="street-address">
+                </div>
+                <div class="form-group half-width">
+                  <label class="form-label" for="number">Número</label>
+                  <input type="text" id="number" class="form-control-tactical">
+                </div>
+                <div class="form-group half-width">
+                  <label class="form-label" for="complement">Complemento</label>
+                  <input type="text" id="complement" class="form-control-tactical">
+                </div>
+                <div class="form-group half-width">
+                  <label class="form-label" for="password">Senha <span class="required">*</span></label>
+                  <input type="password" id="password" class="form-control-tactical" data-validate="required|min6" autocomplete="new-password">
+                  <span class="form-feedback"></span>
+                </div>
+                <div class="form-group half-width">
+                  <label class="form-label" for="confirm-password">Confirmar Senha <span class="required">*</span></label>
+                  <input type="password" id="confirm-password" class="form-control-tactical" data-validate="required|min6" autocomplete="new-password">
+                  <span class="form-feedback"></span>
+                </div>
+                <div class="form-group full-width">
+                  <div class="captcha-box">
+                    <span id="captcha-display" class="captcha-display" aria-hidden="true"></span>
+                    <input type="text" id="captcha-input" class="form-control-tactical" placeholder="Digite o código" aria-label="Captcha" style="max-width:200px">
+                    <button type="button" id="captcha-refresh" class="btn-tactical btn-tactical-secondary" style="padding:0.5rem 1rem" aria-label="Gerar novo captcha">
+                      <i class="fa-solid fa-rotate"></i>
+                    </button>
+                  </div>
+                  <span class="form-feedback"></span>
+                </div>
+                <div class="form-group full-width">
+                  <div class="form-check-tactical">
+                    <input type="checkbox" id="terms" required>
+                    <label for="terms">Li e aceito os <a href="legal.html?doc=termos" target="_blank" rel="noopener">Termos de Uso</a> <span class="required">*</span></label>
+                  </div>
+                  <div class="form-check-tactical">
+                    <input type="checkbox" id="lgpd" required>
+                    <label for="lgpd">Concordo com a <a href="legal.html?doc=privacidade" target="_blank" rel="noopener">Política de Privacidade (LGPD)</a> <span class="required">*</span></label>
+                  </div>
+                  <div class="form-check-tactical">
+                    <input type="checkbox" id="newsletter">
+                    <label for="newsletter">Desejo receber novidades e promoções por e-mail</label>
+                  </div>
+                </div>
+              </div>
+              <div class="form-submit-area">
+                <button type="submit" class="btn-tactical btn-tactical-primary w-100 magnetic-btn">
+                  <i class="fa-solid fa-user-check"></i> Criar Minha Conta
+                </button>
+              </div>
+            </form>
+            <div id="form-success" class="form-success-message">
+              <i class="fa-solid fa-circle-check"></i>
+              <h3>Cadastro Realizado!</h3>
+              <p class="text-muted">Bem-vindo à TACTICAL SHOP. Você receberá um e-mail de confirmação em breve.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    </div><!-- /page-view cadastro -->
+
+    <!-- PAINEL: CONTATO -->
+    <div class="page-view" data-view="contato" aria-hidden="true">
+
+    <!-- CONTACT -->
+    <section id="contato" class="section-padding" aria-labelledby="contact-title">
+      <div class="container-tactical">
+        <h2 id="contact-title" class="section-title" data-aos="fade-up">Contato</h2>
+        <p class="section-subtitle" data-aos="fade-up">Estamos prontos para atender você.</p>
+        <div class="contact-grid">
+          <div class="contact-card glass-card" data-aos="fade-up">
+            <i class="fa-solid fa-envelope"></i>
+            <h4>E-mail</h4>
+            <a href="#" id="contact-email">contato@tacticalshop.com.br</a>
+          </div>
+          <div class="contact-card glass-card" data-aos="fade-up" data-aos-delay="100">
+            <i class="fa-brands fa-whatsapp"></i>
+            <h4>WhatsApp</h4>
+            <a href="#" id="contact-whatsapp">(11) 99999-9999</a>
+          </div>
+          <div class="contact-card glass-card" data-aos="fade-up" data-aos-delay="200">
+            <i class="fa-solid fa-clock"></i>
+            <h4>Horário</h4>
+            <p id="contact-hours">Seg-Sex: 9h às 18h</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    </div><!-- /page-view contato -->
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container-tactical">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#home" class="logo" data-view="home">
+            <img src="components/logo.svg" alt="" class="logo-icon" width="42" height="42">
+            <span class="logo-text">TACTICAL <span>SHOP</span></span>
+          </a>
+          <p>Catálogo premium de equipamentos táticos. Conectando profissionais de segurança aos melhores produtos do mercado.</p>
+          <div class="footer-social">
+            <a href="#" id="social-instagram" class="social-link" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" id="social-facebook" class="social-link" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+            <a href="#" id="social-youtube" class="social-link" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+            <a href="#" id="social-tiktok" class="social-link" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Mapa do Site</h4>
+          <ul class="footer-links">
+            <li><a href="#home" data-view="home">Home</a></li>
+            <li><a href="#categorias" data-view="categorias">Categorias</a></li>
+            <li><a href="#produtos" data-view="produtos">Produtos</a></li>
+            <li><a href="#parceiros" data-view="parceiros">Parceiros</a></li>
+            <li><a href="#cadastro" data-view="cadastro">Cadastro</a></li>
+            <li><a href="admin/">Admin</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <ul class="footer-links">
+            <li><a href="legal.html?doc=privacidade">Política de Privacidade</a></li>
+            <li><a href="legal.html?doc=termos">Termos de Uso</a></li>
+            <li><a href="legal.html?doc=lgpd">LGPD</a></li>
+            <li><a href="legal.html?doc=cookies">Cookies</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Newsletter</h4>
+          <p class="text-muted" style="font-size:0.85rem;margin-bottom:0.75rem">Receba ofertas exclusivas.</p>
+          <form class="footer-newsletter newsletter-form">
+            <input type="email" placeholder="Seu e-mail" required aria-label="E-mail para newsletter">
+            <button type="submit" aria-label="Inscrever"><i class="fa-solid fa-paper-plane"></i></button>
+          </form>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 TACTICAL SHOP. Todos os direitos reservados.</p>
+        <div class="footer-legal">
+          <a href="legal.html?doc=privacidade">Privacidade</a>
+          <a href="legal.html?doc=termos">Termos</a>
+          <a href="legal.html?doc=lgpd">LGPD</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Product Modal -->
+  <div class="modal fade product-modal" id="productModal" tabindex="-1" aria-labelledby="productModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="productModalLabel">Detalhes do Produto</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+        </div>
+        <div class="modal-body" id="product-modal-body"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js" defer></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js" defer></script>
+  <script type="module" src="js/main.js" defer></script>
+</body>
+</html>

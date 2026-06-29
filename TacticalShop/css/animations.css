@@ -1,0 +1,132 @@
+/* TACTICAL SHOP — Animations & AOS overrides */
+[data-aos] {
+  pointer-events: auto;
+}
+
+.reveal-up {
+  opacity: 0;
+  transform: translateY(40px);
+}
+
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-40px);
+}
+
+.reveal-right {
+  opacity: 0;
+  transform: translateX(40px);
+}
+
+.reveal-scale {
+  opacity: 0;
+  transform: scale(0.9);
+}
+
+.glow-text {
+  animation: text-glow 3s ease-in-out infinite alternate;
+}
+
+@keyframes text-glow {
+  from { text-shadow: 0 0 10px rgba(57, 255, 20, 0.2); }
+  to { text-shadow: 0 0 30px rgba(57, 255, 20, 0.5); }
+}
+
+.holographic {
+  position: relative;
+}
+
+.holographic::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    transparent 30%,
+    rgba(57, 255, 20, 0.05) 50%,
+    transparent 70%
+  );
+  animation: holographic-shift 4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes holographic-shift {
+  0%, 100% { transform: translateX(-100%); }
+  50% { transform: translateX(100%); }
+}
+
+.magnetic-btn {
+  transition: transform 0.15s ease-out;
+}
+
+.parallax-layer {
+  will-change: transform;
+}
+
+/* Loading skeleton */
+.skeleton {
+  background: linear-gradient(90deg, var(--bg-secondary) 25%, var(--bg-elevated) 50%, var(--bg-secondary) 75%);
+  background-size: 200% 100%;
+  animation: skeleton-loading 1.5s ease-in-out infinite;
+  border-radius: var(--radius-sm);
+}
+
+@keyframes skeleton-loading {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* Tilt effect helper */
+.tilt-card {
+  transform-style: preserve-3d;
+}
+
+.tilt-card > * {
+  transform: translateZ(20px);
+}
+
+/* Section divider */
+.section-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(57, 255, 20, 0.2), transparent);
+  margin-block: 1rem;
+}
+
+/* Contact section */
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.contact-card {
+  padding: 2rem;
+  text-align: center;
+  transition: all var(--transition-smooth);
+}
+
+.contact-card:hover {
+  border-color: rgba(57, 255, 20, 0.2);
+  transform: translateY(-4px);
+}
+
+.contact-card i {
+  font-size: 2rem;
+  color: var(--neon-green);
+  margin-bottom: 1rem;
+}
+
+.contact-card h4 {
+  font-family: var(--font-condensed);
+  margin-bottom: 0.5rem;
+}
+
+.contact-card p,
+.contact-card a {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.contact-card a:hover {
+  color: var(--neon-green);
+}

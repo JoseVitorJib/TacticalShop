@@ -1,0 +1,131 @@
+/* TACTICAL SHOP — Categories */
+.categories-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 1.25rem;
+}
+
+.category-card {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  perspective: 1000px;
+  background: var(--bg-secondary);
+  border: var(--border-subtle);
+  transition: border-color var(--transition-smooth);
+}
+
+.category-card:hover {
+  border-color: rgba(57, 255, 20, 0.3);
+}
+
+.category-card-inner {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  text-align: center;
+  z-index: 2;
+}
+
+.category-card-bg {
+  position: absolute;
+  inset: 0;
+  background: var(--gradient-black-neon);
+  opacity: 0.8;
+  transition: opacity var(--transition-smooth);
+}
+
+.category-card:hover .category-card-bg {
+  opacity: 0.6;
+}
+
+.category-card-image {
+  position: absolute;
+  inset: 0;
+  object-fit: cover;
+  opacity: 0.25;
+  transition: transform var(--transition-smooth), opacity var(--transition-smooth);
+}
+
+.category-card:hover .category-card-image {
+  transform: scale(1.1);
+  opacity: 0.35;
+}
+
+.category-icon {
+  font-size: 2rem;
+  color: var(--neon-green);
+  margin-bottom: 0.75rem;
+  filter: drop-shadow(0 0 10px rgba(57, 255, 20, 0.4));
+  transition: transform var(--transition-smooth);
+}
+
+.category-card:hover .category-icon {
+  transform: scale(1.15) translateZ(20px);
+}
+
+.category-name {
+  font-family: var(--font-condensed);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ice-white);
+}
+
+.category-count {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  margin-top: 0.25rem;
+}
+
+.category-card-glow {
+  position: absolute;
+  inset: -1px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, transparent 40%, rgba(57, 255, 20, 0.2) 100%);
+  opacity: 0;
+  transition: opacity var(--transition-smooth);
+  pointer-events: none;
+}
+
+.category-card:hover .category-card-glow {
+  opacity: 1;
+}
+
+/* Section tabs */
+.section-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 2.5rem;
+}
+
+.section-tab {
+  padding: 0.6rem 1.25rem;
+  font-family: var(--font-condensed);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 50px;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.section-tab:hover,
+.section-tab.active {
+  background: rgba(57, 255, 20, 0.1);
+  border-color: var(--neon-green);
+  color: var(--neon-green);
+}
